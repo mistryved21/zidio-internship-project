@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: retail-dashboard
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: retail-dashboard
+
+  template:
+    metadata:
+      labels:
+        app: retail-dashboard
+
+    spec:
+      containers:
+        - name: retail-dashboard
+          image: retail-dashboard:latest
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8501
